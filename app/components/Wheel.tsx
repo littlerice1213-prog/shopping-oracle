@@ -34,21 +34,7 @@ export default function Wheel({ onResult }: WheelProps) {
     setIsSpinning(true);
     setSelectedNumber(null);
 
-    // 隨機抽出 1～6
     const result = Math.floor(Math.random() * 6) + 1;
-
-    /*
-      號碼固定位置：
-
-             1
-         6       2
-
-         5       3
-             4
-
-      每格相差 60 度。
-      指針固定在正上方。
-    */
     const resultAngle = (result - 1) * SLICE_ANGLE;
 
     const currentAngle =
@@ -62,7 +48,6 @@ export default function Wheel({ onResult }: WheelProps) {
       remainingAngle += 360;
     }
 
-    // 額外旋轉六圈
     const extraRounds = 6 * 360;
 
     const nextRotation =
@@ -86,34 +71,39 @@ export default function Wheel({ onResult }: WheelProps) {
       {/* 轉盤區域 */}
       <div className="relative flex w-full justify-center">
         {/* 固定指針 */}
-        <div className="pointer-events-none absolute left-1/2 top-[-24px] z-50 -translate-x-1/2">
+        <div className="pointer-events-none absolute left-1/2 top-[-18px] z-50 -translate-x-1/2 sm:top-[-21px]">
           <div className="flex flex-col items-center">
-            <div className="h-7 w-7 rounded-full border-[4px] border-[#be7c16] bg-[#fff9df] shadow-[0_0_18px_rgba(255,198,62,0.9)]" />
+            <div className="h-6 w-6 rounded-full border-[3px] border-[#be7c16] bg-[#fff9df] shadow-[0_0_16px_rgba(255,198,62,0.9)] sm:h-7 sm:w-7 sm:border-[4px]" />
 
             <div
               className="h-0 w-0 drop-shadow-[0_5px_4px_rgba(91,48,6,0.35)]"
               style={{
-                borderLeft: "14px solid transparent",
-                borderRight: "14px solid transparent",
-                borderTop: "31px solid #e1a12a",
+                borderLeft: "12px solid transparent",
+                borderRight: "12px solid transparent",
+                borderTop: "27px solid #e1a12a",
               }}
             />
           </div>
         </div>
 
-        {/* 外部容器 */}
+        {/* 轉盤尺寸：
+            手機最大 88vw
+            平板 460px
+            桌機 490px
+        */}
         <div
           className={[
-            "relative aspect-square w-[min(88vw,560px)] rounded-full",
+            "relative aspect-square w-[min(88vw,430px)] rounded-full",
+            "sm:w-[460px] lg:w-[490px]",
             "transition-transform duration-300",
             isSpinning ? "scale-[1.01]" : "",
           ].join(" ")}
         >
           {/* 外部光暈 */}
-          <div className="pointer-events-none absolute inset-[-20px] rounded-full bg-[#f3b044]/25 blur-2xl" />
+          <div className="pointer-events-none absolute inset-[-16px] rounded-full bg-[#f3b044]/25 blur-2xl sm:inset-[-20px]" />
 
           {/* 固定金色外框 */}
-          <div className="relative h-full w-full rounded-full border-[8px] border-[#b86410] bg-gradient-to-br from-[#f6b833] via-[#d47717] to-[#8f390b] p-[14px] shadow-[0_25px_65px_rgba(123,62,13,0.3),0_0_34px_rgba(255,179,48,0.34)] sm:border-[10px] sm:p-[17px]">
+          <div className="relative h-full w-full rounded-full border-[6px] border-[#b86410] bg-gradient-to-br from-[#f6b833] via-[#d47717] to-[#8f390b] p-[10px] shadow-[0_22px_55px_rgba(123,62,13,0.28),0_0_30px_rgba(255,179,48,0.3)] sm:border-[8px] sm:p-[14px]">
             {/* 固定燈泡 */}
             <div className="pointer-events-none absolute inset-0 z-40 rounded-full">
               {Array.from({ length: 30 }).map((_, index) => {
@@ -129,11 +119,11 @@ export default function Wheel({ onResult }: WheelProps) {
                     key={index}
                     className={[
                       "absolute -translate-x-1/2 -translate-y-1/2 rounded-full",
-                      "h-[9px] w-[9px] sm:h-[12px] sm:w-[12px]",
+                      "h-[7px] w-[7px] sm:h-[10px] sm:w-[10px]",
                       "border border-[#f1c162]",
                       index % 5 === 0
-                        ? "bg-[#bdefff] shadow-[0_0_10px_#83e2ff]"
-                        : "bg-[#fffce3] shadow-[0_0_10px_#fff1a0]",
+                        ? "bg-[#bdefff] shadow-[0_0_8px_#83e2ff]"
+                        : "bg-[#fffce3] shadow-[0_0_8px_#fff1a0]",
                     ].join(" ")}
                     style={{
                       left: `${left}%`,
@@ -148,7 +138,7 @@ export default function Wheel({ onResult }: WheelProps) {
             <div className="relative h-full w-full rounded-full">
               {/* 會旋轉的盤面 */}
               <div
-                className="pointer-events-none relative h-full w-full overflow-hidden rounded-full border-[4px] border-[#f4c85c] shadow-inner sm:border-[6px]"
+                className="pointer-events-none relative h-full w-full overflow-hidden rounded-full border-[3px] border-[#f4c85c] shadow-inner sm:border-[5px]"
                 style={{
                   transform: `rotate(${rotation}deg)`,
                   transition: isSpinning
@@ -185,11 +175,11 @@ export default function Wheel({ onResult }: WheelProps) {
                 {/* 高光陰影 */}
                 <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_32%_22%,rgba(255,255,255,0.34),transparent_34%,rgba(71,21,0,0.13)_100%)]" />
 
-                {/* 色塊分隔線 */}
+                {/* 分隔線 */}
                 {Array.from({ length: 6 }).map((_, index) => (
                   <div
                     key={index}
-                    className="absolute left-1/2 top-1/2 h-[50%] w-[2px] origin-top bg-[#f8d274] shadow-[0_0_2px_rgba(83,39,5,0.75)] sm:w-[3px]"
+                    className="absolute left-1/2 top-1/2 h-[50%] w-[2px] origin-top bg-[#f8d274] shadow-[0_0_2px_rgba(83,39,5,0.75)]"
                     style={{
                       transform: `rotate(${index * 60 - 30}deg)`,
                     }}
@@ -214,10 +204,7 @@ export default function Wheel({ onResult }: WheelProps) {
                         transform: "translate(-50%, -50%)",
                       }}
                     >
-                      {/*
-                        外層固定數字的位置。
-                        內層反向旋轉，讓數字一直保持正向。
-                      */}
+                      {/* 數字反向旋轉，保持正向 */}
                       <div
                         className="flex flex-col items-center"
                         style={{
@@ -228,17 +215,17 @@ export default function Wheel({ onResult }: WheelProps) {
                         }}
                       >
                         <span
-                          className="font-serif text-[38px] font-bold leading-none text-[#ffe28a] sm:text-[62px]"
+                          className="font-serif text-[31px] font-bold leading-none text-[#ffe28a] sm:text-[48px] lg:text-[52px]"
                           style={{
-                            WebkitTextStroke: "1.5px #783006",
+                            WebkitTextStroke: "1.2px #783006",
                             textShadow:
-                              "0 3px 0 #873706, 0 5px 8px rgba(67,22,0,0.45), 0 0 8px rgba(255,238,143,0.7)",
+                              "0 2px 0 #873706, 0 4px 7px rgba(67,22,0,0.42), 0 0 7px rgba(255,238,143,0.65)",
                           }}
                         >
                           {number}
                         </span>
 
-                        <span className="mt-1 text-[10px] text-[#fff0a2] sm:text-sm">
+                        <span className="mt-1 text-[8px] text-[#fff0a2] sm:text-[11px]">
                           ─ ✦ ─
                         </span>
                       </div>
@@ -247,7 +234,7 @@ export default function Wheel({ onResult }: WheelProps) {
                 })}
               </div>
 
-              {/* 中央真正可點擊按鈕 */}
+              {/* 中央開始按鈕 */}
               <button
                 type="button"
                 onClick={spinWheel}
@@ -257,43 +244,40 @@ export default function Wheel({ onResult }: WheelProps) {
                   "absolute left-1/2 top-1/2 z-50",
                   "flex h-[32%] w-[32%] -translate-x-1/2 -translate-y-1/2",
                   "flex-col items-center justify-center rounded-full",
-                  "border-[5px] border-[#efb83b]",
+                  "border-[4px] border-[#efb83b] sm:border-[6px]",
                   "bg-[radial-gradient(circle_at_35%_25%,#ef4026,#b5120e_66%,#720906)]",
-                  "shadow-[0_0_0_5px_#873506,0_7px_20px_rgba(61,15,0,0.52)]",
+                  "shadow-[0_0_0_4px_#873506,0_7px_18px_rgba(61,15,0,0.5)]",
                   "outline-none transition-all duration-300",
-                  "sm:border-[7px]",
                   isSpinning
                     ? "cursor-wait"
-                    : "cursor-pointer hover:scale-[1.06] hover:shadow-[0_0_0_5px_#873506,0_0_32px_rgba(255,215,93,0.8),0_10px_25px_rgba(61,15,0,0.52)] active:scale-[0.96]",
+                    : "cursor-pointer hover:scale-[1.06] hover:shadow-[0_0_0_4px_#873506,0_0_28px_rgba(255,215,93,0.75),0_9px_22px_rgba(61,15,0,0.5)] active:scale-[0.96]",
                 ].join(" ")}
               >
-                {/* 中央虛線圓圈 */}
-                <span className="pointer-events-none absolute inset-[7px] rounded-full border border-dashed border-[#ffd86e]/65" />
+                <span className="pointer-events-none absolute inset-[6px] rounded-full border border-dashed border-[#ffd86e]/65" />
 
-                {/* 中央文字 */}
                 <span className="relative z-10 flex flex-col items-center justify-center text-[#ffe086]">
                   {isSpinning ? (
                     <>
-                      <span className="text-[14px] font-semibold tracking-[0.15em] sm:text-[18px]">
+                      <span className="text-[12px] font-semibold tracking-[0.12em] sm:text-[15px]">
                         神諭中
                       </span>
 
-                      <span className="mt-1 animate-pulse text-[13px] tracking-[0.3em] sm:text-[16px]">
+                      <span className="mt-1 animate-pulse text-[11px] tracking-[0.25em] sm:text-[14px]">
                         •••
                       </span>
                     </>
                   ) : selectedNumber ? (
                     <>
-                      <span className="text-[13px] font-semibold tracking-[0.13em] sm:text-[17px]">
+                      <span className="text-[11px] font-semibold tracking-[0.12em] sm:text-[14px]">
                         神諭
                       </span>
 
                       <span
-                        className="mt-1 text-[23px] font-black leading-none sm:text-[31px]"
+                        className="mt-1 text-[20px] font-black leading-none sm:text-[27px]"
                         style={{
-                          WebkitTextStroke: "1px #842205",
+                          WebkitTextStroke: "0.8px #842205",
                           textShadow:
-                            "0 3px 0 #702006, 0 5px 8px rgba(49,9,0,0.45)",
+                            "0 2px 0 #702006, 0 4px 7px rgba(49,9,0,0.42)",
                         }}
                       >
                         完成
@@ -301,22 +285,22 @@ export default function Wheel({ onResult }: WheelProps) {
                     </>
                   ) : (
                     <>
-                      <span className="text-[13px] font-semibold tracking-[0.18em] sm:text-[17px]">
+                      <span className="text-[11px] font-semibold tracking-[0.16em] sm:text-[14px]">
                         開始
                       </span>
 
                       <span
-                        className="mt-1 text-[24px] font-black leading-none sm:text-[33px]"
+                        className="mt-1 text-[20px] font-black leading-none sm:text-[28px]"
                         style={{
-                          WebkitTextStroke: "1px #842205",
+                          WebkitTextStroke: "0.8px #842205",
                           textShadow:
-                            "0 3px 0 #702006, 0 5px 8px rgba(49,9,0,0.45)",
+                            "0 2px 0 #702006, 0 4px 7px rgba(49,9,0,0.42)",
                         }}
                       >
                         占卜
                       </span>
 
-                      <span className="mt-2 text-[9px] font-medium tracking-[0.12em] text-[#ffe9a8]/90 sm:text-[11px]">
+                      <span className="mt-1.5 text-[7px] font-medium tracking-[0.1em] text-[#ffe9a8]/90 sm:text-[9px]">
                         點擊開始
                       </span>
                     </>
@@ -328,36 +312,36 @@ export default function Wheel({ onResult }: WheelProps) {
         </div>
       </div>
 
-      {/* 下方狀態文字 */}
-      <div className="mt-10 min-h-[76px] text-center">
+      {/* 下方狀態 */}
+      <div className="mt-7 min-h-[62px] text-center sm:mt-8">
         {isSpinning ? (
           <>
-            <p className="animate-pulse text-[18px] font-semibold tracking-[0.12em] text-[#a2531c] sm:text-[21px]">
+            <p className="animate-pulse text-[16px] font-semibold tracking-[0.1em] text-[#a2531c] sm:text-[18px]">
               神諭盤正在轉動……
             </p>
 
-            <p className="mt-2 text-sm text-[#8c7868]">
+            <p className="mt-1.5 text-[12px] text-[#8c7868] sm:text-sm">
               請靜候心念落定
             </p>
           </>
         ) : selectedNumber ? (
           <>
-            <p className="text-[20px] font-semibold tracking-[0.12em] text-[#984509] sm:text-[23px]">
+            <p className="text-[17px] font-semibold tracking-[0.1em] text-[#984509] sm:text-[20px]">
               神諭已選定第 {selectedNumber} 號
             </p>
 
-            <p className="mt-2 text-sm text-[#8c7868]">
+            <p className="mt-1.5 text-[12px] text-[#8c7868] sm:text-sm">
               正在為你開啟神諭
             </p>
           </>
         ) : (
           <>
-            <p className="text-[17px] tracking-[0.06em] text-[#866d5d] sm:text-[19px]">
+            <p className="text-[14px] tracking-[0.05em] text-[#866d5d] sm:text-[16px]">
               請依照第一直覺，點擊中央開始占卜
             </p>
 
-            <p className="mt-2 text-sm text-[#a08b7d]">
-              只有中央紅色按鈕可以啟動神諭盤
+            <p className="mt-1.5 text-[11px] text-[#a08b7d] sm:text-[13px]">
+              點擊中央紅色按鈕即可啟動神諭盤
             </p>
           </>
         )}
