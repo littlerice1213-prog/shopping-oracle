@@ -1,65 +1,68 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import { useRouter } from "next/navigation";
+import Wheel from "./components/Wheel";
+
+export default function HomePage() {
+  const router = useRouter();
+
+  const handleResult = (number: number) => {
+    router.push(`/result?number=${number}`);
+  };
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="relative min-h-screen overflow-hidden bg-[#fbf7f1] text-[#3f342c]">
+      {/* 背景柔光 */}
+      <div className="pointer-events-none absolute left-[-180px] top-[180px] h-[480px] w-[480px] rounded-full bg-[#f5d9be]/25 blur-[110px]" />
+
+      <div className="pointer-events-none absolute right-[-180px] top-[420px] h-[480px] w-[480px] rounded-full bg-[#f6d8cc]/25 blur-[120px]" />
+
+      {/* 小裝飾 */}
+      <div className="pointer-events-none absolute left-[8%] top-[28%] text-3xl opacity-25">
+        ✦
+      </div>
+
+      <div className="pointer-events-none absolute right-[10%] top-[22%] text-2xl opacity-20">
+        ✧
+      </div>
+
+      <div className="pointer-events-none absolute left-[12%] top-[68%] text-xl opacity-20">
+        ✦
+      </div>
+
+      <div className="pointer-events-none absolute right-[8%] top-[72%] text-3xl opacity-20">
+        ✧
+      </div>
+
+      <section className="relative z-10 mx-auto flex min-h-screen w-full max-w-5xl flex-col items-center px-5 pb-16 pt-10 sm:px-8 sm:pt-14">
+        {/* 英文標題 */}
+        <p className="mb-3 text-center text-[20px] font-medium tracking-[0.48em] text-[#b76d2c] sm:text-[16px]">
+          SHOPPING ORACLE
+        </p>
+
+        {/* 主標題 */}
+        <h1 className="text-center text-[40px] font-bold leading-tight tracking-[0.08em] text-[#8c5a32] sm:text-[64px]">
+          購物神諭
+        </h1>
+
+        {/* 首頁文案 */}
+        <div className="mt-12 space-y-2 text-center text-[17px] leading-[1.9] text-[#3d3935] sm:mt-14 sm:text-[22px]">
+          <p>有些商品，不是買不起，而是還不到時候。</p>
+          <p>有些東西，不是一定要買，而是值得再想一想。</p>
+
+          <p>請在心中默念你想購買的商品，</p>
+          <p>當心意已定，依照第一直覺點選神諭盤。</p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <p className="mt-8 text-center text-[30px] font-semibold tracking-[0.12em] text-[#9c450d] sm:text-[23px]">
+          心念所至，即是神諭。
+        </p>
+
+        {/* 神諭轉盤 */}
+        <div className="mt-14 w-full">
+          <Wheel onResult={handleResult} />
         </div>
-      </main>
-    </div>
+      </section>
+    </main>
   );
 }
